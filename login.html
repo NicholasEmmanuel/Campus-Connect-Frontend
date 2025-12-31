@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | CampusConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Page specific CSS -->
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 400px;
+      padding: 2rem;
+      border-radius: 22px;
+      background: radial-gradient(circle at top, rgba(79,70,229,0.2), transparent 60%),
+                  rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.9);
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .auth-header h1 {
+      font-size: 1.6rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .auth-header p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .auth-form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .form-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input {
+      padding: 0.65rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.85rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-light);
+      box-shadow: 0 0 0 2px rgba(165, 180, 252, 0.25);
+    }
+
+    .login-note {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+      text-align: center;
+    }
+
+    .error-message {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.55rem;
+      border-radius: 10px;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.5);
+      color: #f87171;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .success-message {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.55rem;
+      border-radius: 10px;
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.5);
+      color: #4ade80;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .auth-footer {
+      margin-top: 1.2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .auth-footer a {
+      color: var(--accent-light);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="auth-container">
+    <div class="auth-card">
+      <div class="auth-header">
+        <h1>Welcome back</h1>
+        <p>Log in to your CampusConnect account</p>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <div class="form-group">
+          <label>College email</label>
+          <input type="email" placeholder="yourname@college.edu" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="Enter your password" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+          Log in
+        </button>
+
+        <p class="login-note">
+          Demo login page — no real authentication happens.
+        </p>
+
+        <div class="error-message" id="errorMessage">
+          ❌ Invalid credentials (demo).
+        </div>
+
+        <div class="success-message" id="successMessage">
+          ✅ Login successful (demo). Redirecting...
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        Don’t have an account?
+        <a href="signup.html">Sign up</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const errorMessage = document.getElementById("errorMessage");
+    const successMessage = document.getElementById("successMessage");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      errorMessage.style.display = "none";
+      successMessage.style.display = "none";
+
+      // Dummy logic: always succeed after short delay
+      setTimeout(() => {
+        successMessage.style.display = "block";
+
+        setTimeout(() => {
+          window.location.href = "index.html";
+        }, 1500);
+      }, 600);
+    });
+  </script>
+
+</body>
+</html>

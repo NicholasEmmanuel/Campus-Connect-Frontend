@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lost & Found | CampusConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Page specific CSS -->
+  <style>
+    .lf-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .lf-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .lf-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .lf-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .lf-grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 1.5rem;
+    }
+
+    .lf-form,
+    .lf-list {
+      border-radius: 18px;
+      padding: 1.2rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.9);
+    }
+
+    .lf-form h2,
+    .lf-list h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .lf-form p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .lf-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .lf-form-group label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .lf-form-group input,
+    .lf-form-group select,
+    .lf-form-group textarea {
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      resize: none;
+    }
+
+    .lf-form-group textarea {
+      min-height: 70px;
+    }
+
+    .lf-item {
+      border-radius: 14px;
+      padding: 0.9rem;
+      background: rgba(2, 6, 23, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      margin-bottom: 0.7rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .lf-item-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .lf-item-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .lf-badge {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      width: fit-content;
+    }
+
+    .lf-item-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .posted-message {
+      display: none;
+      font-size: 0.75rem;
+      color: #4ade80;
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .lf-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="lf-container">
+
+  <div class="lf-header">
+    <div>
+      <h1>🔎 Lost & Found</h1>
+      <p>Report lost items or help others by posting found items</p>
+    </div>
+    <a href="index.html" class="btn btn-outline">← Back to Home</a>
+  </div>
+
+  <div class="lf-grid">
+
+    <!-- FORM -->
+    <div class="lf-form">
+      <h2>Post an item</h2>
+      <p>This is a demo form. No data is stored.</p>
+
+      <form id="lfForm">
+        <div class="lf-form-group">
+          <label>Type</label>
+          <select required>
+            <option value="">Select</option>
+            <option>Lost</option>
+            <option>Found</option>
+          </select>
+        </div>
+
+        <div class="lf-form-group">
+          <label>Item name</label>
+          <input type="text" placeholder="e.g. College ID card" required>
+        </div>
+
+        <div class="lf-form-group">
+          <label>Location</label>
+          <input type="text" placeholder="Library / Canteen / Hostel" required>
+        </div>
+
+        <div class="lf-form-group">
+          <label>Description</label>
+          <textarea placeholder="Any identifying details..."></textarea>
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          Post item
+        </button>
+
+        <div class="posted-message" id="postedMsg">
+          ✅ Item posted successfully (demo)
+        </div>
+      </form>
+    </div>
+
+    <!-- LIST -->
+    <div class="lf-list">
+      <h2>Recent posts</h2>
+
+      <div class="lf-item">
+        <span class="lf-badge">Lost</span>
+        <div class="lf-item-title">Black Wallet</div>
+        <div class="lf-item-meta">
+          <span>📍 Near Canteen</span>
+          <span>🕒 Today</span>
+        </div>
+        <p class="lf-item-desc">
+          Lost a black wallet with college ID and some cash inside.
+        </p>
+      </div>
+
+      <div class="lf-item">
+        <span class="lf-badge">Found</span>
+        <div class="lf-item-title">Physics Lab Record</div>
+        <div class="lf-item-meta">
+          <span>📍 Physics Lab</span>
+          <span>🕒 Yesterday</span>
+        </div>
+        <p class="lf-item-desc">
+          Found a blue lab record near the physics lab entrance.
+        </p>
+      </div>
+
+      <div class="lf-item">
+        <span class="lf-badge">Lost</span>
+        <div class="lf-item-title">Water Bottle</div>
+        <div class="lf-item-meta">
+          <span>📍 Seminar Hall</span>
+          <span>🕒 2 days ago</span>
+        </div>
+        <p class="lf-item-desc">
+          Steel water bottle with a sticker on it.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  const lfForm = document.getElementById("lfForm");
+  const postedMsg = document.getElementById("postedMsg");
+
+  lfForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    postedMsg.style.display = "block";
+    lfForm.reset();
+  });
+</script>
+
+</body>
+</html>

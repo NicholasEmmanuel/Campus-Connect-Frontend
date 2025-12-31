@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CampusConnect | Find Study Groups & Resources</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page">
+    <!-- NAVBAR -->
+    <header>
+      <div class="container">
+        <nav class="nav" id="nav">
+          <div class="brand">
+            <div class="brand-mark">CC</div>
+            <div class="brand-text">
+              <span>CampusConnect</span>
+              <span>Study • Share • Find</span>
+            </div>
+          </div>
+
+          <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            ☰
+          </button>
+
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#resources">Resources</a>
+            <a href="chatroom.html">Chatroom</a>
+            <a href="group.html">Study Groups</a>
+
+        </div>
+
+
+          <div class="nav-cta">
+          <a href="login.html" class="btn btn-outline">Log in</a>
+            <a href="signup.html" class="btn btn-primary">Sign up free</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <!-- Left: copy -->
+            <div>
+              <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                <span>Built for your campus</span>
+              </div>
+
+              <h1 class="hero-title">
+                One place to <span>find study groups</span>, chats, and resources.
+              </h1>
+
+              <p class="hero-subtitle">
+                CampusConnect helps students discover study groups, chat with classmates,
+                access previous year papers, share notes, and even track lost & found items —
+                all in one simple platform.
+              </p>
+
+              <div class="hero-cta-row">
+                <button class="btn btn-primary">
+                  Get started
+              </div>
+
+              <div class="hero-meta">
+                <span>
+                  ⭐ <strong>Instant join</strong> with college email
+                </span>
+                <span>
+                  🔒 Data stays on your campus
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: preview card -->
+            <div class="hero-card">
+              <div class="hero-card-header">
+                <div class="hero-card-tabs" id="heroTabs">
+                  <button class="hero-card-tab active" data-tab="groups">Study groups</button>
+                  <button class="hero-card-tab" data-tab="chat">Chat</button>
+                  <button class="hero-card-tab" data-tab="resources">Resources</button>
+                </div>
+                <div class="hero-card-tag">
+                  Live preview · Mock UI
+                </div>
+              </div>
+
+              <!-- Tab content -->
+              <div class="hero-card-body">
+                <!-- Left column: list -->
+                <ul class="hero-list" id="heroList">
+                  <!-- JS will inject simple content based on active tab -->
+                </ul>
+
+                <!-- Right column: highlight -->
+                <div class="hero-highlight-box" id="heroHighlight">
+                  <!-- JS will inject highlight based on tab -->
+                </div>
+              </div>
+
+              <div class="hero-stats-row">
+                <div class="hero-stat">
+                  <span>24</span>
+                  <span>Active study groups</span>
+                </div>
+                <div class="hero-stat">
+                  <span>132</span>
+                  <span>Students online right now</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Everything students need</div>
+              <h2 class="section-title">Core features of CampusConnect</h2>
+              <p class="section-description">
+                Bring together all the tools students actually use: from forming groups
+                before exams to finding lost ID cards, and sharing notes without messy
+                WhatsApp forwards.
+              </p>
+            </div>
+
+            <div class="pill-row">
+              <div class="pill">🚀 Built for colleges</div>
+              <div class="pill">🧑‍🎓 Student-first design</div>
+              <div class="pill">🛡️ Secure & private</div>
+            </div>
+          </div>
+
+          <div class="features-grid">
+            <!-- Study Groups -->
+            <article class="feature-card">
+              <div>
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Find & create study groups</h3>
+                <p class="feature-text">
+                  Filter by course, subject, semester, or exam date. Join existing groups
+                  or create your own in seconds.
+                </p>
+              </div>
+              <div class="feature-meta">
+                <span class="feature-tags">Smart matching</span>
+                <a href="group.html" class="feature-link">Open study group demo →</a>
+              </div>
+            </article>
+
+            <!-- Peer Chat -->
+            <article class="feature-card">
+              <div>
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Peer chat without chaos</h3>
+                <p class="feature-text">
+                  Clean, course-based chat channels instead of scattered class groups.
+                  Pin important messages and share quick polls.
+                </p>
+              </div>
+              <div class="feature-meta">
+                <span class="feature-tag">Topic channels</span>
+                <a href="chatroom.html" class="feature-link">Open chat demo →</a>
+              </div>
+            </article>
+
+            <!-- Lost & Found -->
+            <article class="feature-card">
+              <div>
+                <div class="feature-icon">🔎</div>
+                <h3 class="feature-title">Lost & found board</h3>
+                <p class="feature-text">
+                  Report lost items with photos and location, or browse what others have
+                  found — from ID cards to water bottles.
+                </p>
+              </div>
+              <div class="feature-meta">
+                <span class="feature-tag">Photo uploads</span>
+                <a href="lost.html" class="feature-link">Lost & Found</a>
+              </div>
+            </article>
+
+            <!-- Resources -->
+            <article class="feature-card">
+              <div>
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Papers & study material</h3>
+                <p class="feature-text">
+                  Access previous year question papers, curated notes, and important PDFs
+                  organized by subject and faculty.
+                </p>
+              </div>
+              <div class="feature-meta">
+                <span class="feature-tag">Searchable library</span>
+                <a href="material.html" class="feature-link">Browse sample papers →</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">How it works</div>
+              <h2 class="section-title">From signup to exam prep in minutes</h2>
+              <p class="section-description">
+                CampusConnect is simple enough for first-year students and powerful enough
+                for entire batches to coordinate exams and events.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-badge">1</div>
+              <h3 class="step-title">Sign up with your college email</h3>
+              <p class="step-text">
+                Verify that you’re a student and automatically get sorted into your campus
+                space. No random outsiders.
+              </p>
+              <p class="step-meta">Supports multiple campuses & domains.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-badge">2</div>
+              <h3 class="step-title">Discover your courses & groups</h3>
+              <p class="step-text">
+                Select your department, semester, and subjects. We’ll recommend active
+                study groups, chats, and key resources.
+              </p>
+              <p class="step-meta">Join with one click — no invite links.</p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-badge">3</div>
+              <h3 class="step-title">Study, share & stay updated</h3>
+              <p class="step-text">
+                Coordinate group studies, share notes, ask doubts, report lost items, and
+                access previous papers – all in one place.
+              </p>
+              <p class="step-meta">Built for ongoing semester chaos. 📅</p>
+            </article>
+          </div>
+
+          <div class="cta-strip">
+            <div>
+              <div class="cta-strip-main">
+                Ready to make this real for your project or college?
+              </div>
+              <div class="cta-strip-sub">
+                You can plug this landing page into your project now and add login, database,
+                and real-time chat later.
+              </div>
+            </div>
+
+            <div class="cta-strip-actions">
+              <button class="btn btn-primary">Use this for my project</button>
+              <button class="btn btn-ghost">Download as HTML</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESOURCES / FOOTNOTE SECTION -->
+      <section class="section" id="resources">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <div class="section-eyebrow">Project notes</div>
+              <h2 class="section-title">How you can extend this website</h2>
+              <p class="section-description">
+                Turn this landing page into a full project by adding authentication,
+                dashboards, file uploads, and real-time chat using your preferred tech stack.
+              </p>
+            </div>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <div class="step-badge">A</div>
+              <h3 class="step-title">Authentication & profiles</h3>
+              <p class="step-text">
+                Add login with student email, profile photos, and basic info like course,
+                year, and interests.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-badge">B</div>
+              <h3 class="step-title">Group & chat pages</h3>
+              <p class="step-text">
+                Create dedicated pages for each study group with description, member list,
+                and a chat panel.
+              </p>
+            </article>
+
+            <article class="step-card">
+              <div class="step-badge">C</div>
+              <h3 class="step-title">Resource library</h3>
+              <p class="step-text">
+                Build a searchable repository for previous year question papers and notes,
+                categorized by subject and year.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-row">
+          <span>© <span id="year"></span> CampusConnect · Designed for student projects.</span>
+          <div class="footer-links">
+            <a href="#top">Back to top ↑</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- External JS -->
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Group Chat | CampusConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Page specific CSS -->
+  <style>
+    .chat-container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: rgba(2, 6, 23, 0.95);
+    }
+
+    .chat-header {
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .chat-header h2 {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .chat-header span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 1rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 0.55rem 0.75rem;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+
+    .message.you {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #4f46e5, #6366f1);
+      color: white;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message.other {
+      align-self: flex-start;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      border-bottom-left-radius: 4px;
+    }
+
+    .sender {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      margin-bottom: 0.15rem;
+    }
+
+    .chat-input {
+      padding: 0.7rem;
+      border-top: 1px solid rgba(148, 163, 184, 0.3);
+      display: flex;
+      gap: 0.5rem;
+      background: rgba(15, 23, 42, 0.95);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 0.55rem 0.65rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.8rem;
+    }
+
+    .chat-input input:focus {
+      outline: none;
+      border-color: var(--accent-light);
+    }
+
+    .chat-input button {
+      padding: 0.55rem 1rem;
+      font-size: 0.8rem;
+    }
+
+    .system-message {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin: 0.5rem 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="chat-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <div>
+      <h2>📘 DSA Crash Group</h2>
+      <span>18 members • Study Group</span>
+    </div>
+    <a href="index.html" class="btn btn-outline">Exit</a>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-messages" id="chatMessages">
+    <div class="system-message">You joined the group</div>
+
+    <div class="message other">
+      <div class="sender">Amit (CSE)</div>
+      Anyone done today’s DSA assignment?
+    </div>
+
+    <div class="message other">
+      <div class="sender">Neha</div>
+      Almost done, stuck on question 3.
+    </div>
+
+    <div class="message you">
+      <div class="sender">You</div>
+      Same here 😅 let’s discuss it.
+    </div>
+  </div>
+
+  <!-- Input -->
+  <form class="chat-input" id="chatForm">
+    <input type="text" id="chatInput" placeholder="Type your message..." autocomplete="off" />
+    <button type="submit" class="btn btn-primary">Send</button>
+  </form>
+</div>
+
+<script>
+  const chatForm = document.getElementById("chatForm");
+  const chatInput = document.getElementById("chatInput");
+  const chatMessages = document.getElementById("chatMessages");
+
+  chatForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const text = chatInput.value.trim();
+    if (text === "") return;
+
+    const messageDiv = document.createElement("div");
+    messageDiv.className = "message you";
+    messageDiv.innerHTML = `
+      <div class="sender">You</div>
+      ${text}
+    `;
+
+    chatMessages.appendChild(messageDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    chatInput.value = "";
+
+    // Fake reply after delay
+    setTimeout(() => {
+      const reply = document.createElement("div");
+      reply.className = "message other";
+      reply.innerHTML = `
+        <div class="sender">Amit</div>
+        Got it 👍 let’s meet at 7 PM.
+      `;
+      chatMessages.appendChild(reply);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }, 900);
+  });
+</script>
+
+</body>
+</html>

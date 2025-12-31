@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Materials & PYQs | CampusConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Page specific CSS -->
+  <style>
+    .mat-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 2rem 1.5rem;
+    }
+
+    .mat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .mat-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .mat-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.4rem;
+    }
+
+    .filter-bar select {
+      padding: 0.45rem 0.6rem;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      font-size: 0.8rem;
+    }
+
+    .mat-section {
+      margin-bottom: 2rem;
+    }
+
+    .mat-section h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .mat-card {
+      border-radius: 16px;
+      padding: 1rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 18px 30px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .mat-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .mat-meta {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .mat-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .mat-actions {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mat-tag {
+      font-size: 0.65rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      color: var(--text-muted);
+    }
+
+    .download-btn {
+      font-size: 0.7rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="mat-container">
+
+  <div class="mat-header">
+    <div>
+      <h1>📚 Study Materials & PYQs</h1>
+      <p>Access notes, PDFs, and previous year question papers</p>
+    </div>
+    <a href="index.html" class="btn btn-outline">← Back to Home</a>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <select>
+      <option>All Subjects</option>
+      <option>DSA</option>
+      <option>DBMS</option>
+      <option>Mathematics</option>
+      <option>Physics</option>
+    </select>
+
+    <select>
+      <option>All Semesters</option>
+      <option>Semester 1</option>
+      <option>Semester 2</option>
+      <option>Semester 3</option>
+      <option>Semester 4</option>
+      <option>Semester 5</option>
+      <option>Semester 6</option>
+      <option>Semester 7</option>
+      <option>Semester 8</option>
+      </option>
+    </select>
+  </div>
+
+  <!-- STUDY MATERIALS -->
+  <section class="mat-section">
+    <h2>📘 Study Materials</h2>
+
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-title">CAED – Complete Notes</div>
+        <div class="mat-meta">
+          <span>💻 CSE</span>
+          <span>📚 Sem 1</span>
+        </div>
+        <p class="mat-desc">
+          Concise notes covering arrays, stacks, queues, trees, and graphs.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">PDF</span>
+          <button class="btn btn-outline download-btn">Download</button>
+        </div>
+      </div>
+
+      <div class="mat-card">
+        <div class="mat-title">DBMS – Important Questions</div>
+        <div class="mat-meta">
+          <span>💾 Database</span>
+          <span>📚 Sem 4</span>
+        </div>
+        <p class="mat-desc">
+          Frequently asked theory and numericals with explanations.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">Notes</span>
+          <button class="btn btn-outline download-btn">Download</button>
+        </div>
+      </div>
+
+      <div class="mat-card">
+        <div class="mat-title">Physics – Formula Sheet</div>
+        <div class="mat-meta">
+          <span>🔬 Physics</span>
+          <span>📚 Sem 1</span>
+        </div>
+        <p class="mat-desc">
+          One-page formula sheet for quick revision before exams.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">PDF</span>
+          <button class="btn btn-outline download-btn">Download</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PREVIOUS YEAR QUESTION PAPERS -->
+  <section class="mat-section">
+    <h2>📝 Previous Year Question Papers</h2>
+
+    <div class="mat-grid">
+      <div class="mat-card">
+        <div class="mat-title">CAED – End Sem Exam 2023</div>
+        <div class="mat-meta">
+          <span>💻 CSE</span>
+          <span>🕒 2023</span>
+        </div>
+        <p class="mat-desc">
+          Official end-semester question paper with all sections.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">PYQ</span>
+          <button class="btn btn-outline download-btn">View PDF</button>
+        </div>
+      </div>
+
+      <div class="mat-card">
+        <div class="mat-title">Engineering Maths–II – 2022</div>
+        <div class="mat-meta">
+          <span>📐 Mathematics</span>
+          <span>🕒 2022</span>
+        </div>
+        <p class="mat-desc">
+          Previous year paper useful for practice and pattern analysis.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">PYQ</span>
+          <button class="btn btn-outline download-btn">View PDF</button>
+        </div>
+      </div>
+
+      <div class="mat-card">
+        <div class="mat-title">Physics – Mid Sem 2021</div>
+        <div class="mat-meta">
+          <span>🔬 Physics</span>
+          <span>🕒 2021</span>
+        </div>
+        <p class="mat-desc">
+          Mid-semester paper covering mechanics and optics.
+        </p>
+        <div class="mat-actions">
+          <span class="mat-tag">PYQ</span>
+          <button class="btn btn-outline download-btn">View PDF</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+</body>
+</html>

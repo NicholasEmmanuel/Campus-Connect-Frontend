@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Study Groups | CampusConnect</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Page specific CSS -->
+  <style>
+    .groups-container {
+      padding: 2rem 1.5rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .groups-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.8rem;
+    }
+
+    .groups-header h1 {
+      font-size: 1.6rem;
+    }
+
+    .groups-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .group-card {
+      border-radius: 18px;
+      padding: 1.2rem;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 20px 35px rgba(15, 23, 42, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .group-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .group-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .group-description {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .group-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .group-tag {
+      padding: 0.2rem 0.55rem;
+      font-size: 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--text-muted);
+    }
+
+    .group-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .join-message {
+      display: none;
+      font-size: 0.75rem;
+      color: #4ade80;
+      margin-top: 0.4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="groups-container">
+    <div class="groups-header">
+      <div>
+        <h1>📘 Study Groups</h1>
+        <p>Find and join study groups based on your subject and semester</p>
+      </div>
+      <a href="index.html" class="btn btn-outline">← Back to Home</a>
+    </div>
+
+    <div class="groups-grid">
+
+      <!-- Group Card 1 -->
+      <div class="group-card">
+        <h3 class="group-title">DSA Crash Group</h3>
+        <div class="group-meta">
+          <span>💻 CSE</span>
+          <span>📚 Semester 3</span>
+          <span>👥 18 members</span>
+        </div>
+        <p class="group-description">
+          Focused group for Data Structures & Algorithms with daily problem
+          discussions and exam preparation.
+        </p>
+        <div class="group-tags">
+          <span class="group-tag">DSA</span>
+          <span class="group-tag">Mid-sem</span>
+          <span class="group-tag">Coding</span>
+        </div>
+        <div class="group-actions">
+          <button class="btn btn-primary join-btn">Apply to Join</button>
+          <a href="chatroom.html" class="btn btn-outline">Open chat</a>
+        </div>
+        <div class="join-message">✅ You have applied to join this group (demo)</div>
+      </div>
+
+      <!-- Group Card 2 -->
+      <div class="group-card">
+        <h3 class="group-title">Engineering Maths–II</h3>
+        <div class="group-meta">
+          <span>📐 Mathematics</span>
+          <span>📚 Semester 2</span>
+          <span>👥 27 members</span>
+        </div>
+        <p class="group-description">
+          Doubt-solving and revision group for Engineering Mathematics–II,
+          including previous year questions.
+        </p>
+        <div class="group-tags">
+          <span class="group-tag">Maths</span>
+          <span class="group-tag">PYQs</span>
+          <span class="group-tag">Derivations</span>
+        </div>
+        <div class="group-actions">
+          <button class="btn btn-primary join-btn">Apply to Join</button>
+          <a href="chatroom.html" class="btn btn-outline">Open chat</a>
+        </div>
+        <div class="join-message">✅ You have applied to join this group (demo)</div>
+      </div>
+
+      <!-- Group Card 3 -->
+      <div class="group-card">
+        <h3 class="group-title">Physics Lab Viva Prep</h3>
+        <div class="group-meta">
+          <span>🔬 Physics</span>
+          <span>📚 Semester 1</span>
+          <span>👥 9 members</span>
+        </div>
+        <p class="group-description">
+          Short-term group focused on lab viva questions, experiments, and
+          practical tips.
+        </p>
+        <div class="group-tags">
+          <span class="group-tag">Lab</span>
+          <span class="group-tag">Viva</span>
+        </div>
+        <div class="group-actions">
+          <button class="btn btn-primary join-btn">Apply to Join</button>
+          <a href="chatroom.html" class="btn btn-outline">Open chat</a>
+        </div>
+        <div class="join-message">✅ You have applied to join this group (demo)</div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const joinButtons = document.querySelectorAll(".join-btn");
+
+    joinButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const message = button.parentElement.nextElementSibling;
+        message.style.display = "block";
+        button.textContent = "Joined";
+        button.disabled = true;
+      });
+    });
+  </script>
+
+</body>
+</html>
